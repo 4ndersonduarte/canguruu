@@ -59,7 +59,11 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 text-text-primary hover:bg-secondary hover:text-bg transition-colors"
+            className={`lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+              mobileOpen
+                ? "border-secondary bg-secondary text-bg"
+                : "border-border/60 text-text-primary hover:bg-secondary hover:text-bg"
+            }`}
             aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={mobileOpen}
           >
