@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Trocchi, Inter, JetBrains_Mono } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
@@ -45,7 +46,7 @@ export default function RootLayout({
     >
       <body className="font-body antialiased bg-bg text-text-primary">
         <ThemeProvider>
-          {children}
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
         </ThemeProvider>
       </body>
     </html>

@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { whatsappLink } from "@/lib/contact";
 
-const planOptions = ["Essencial · R$ 400/mês", "Canguruu+ · R$ 800/mês", "Preciso de orientação"];
+const planOptions = ["Essencial · R$ 400/mês", "Canguruu+ · R$ 800/mês", "Ainda não sei o que preciso"];
 const steps = [
-  { title: "Conte sobre sua empresa", description: "Queremos conhecer seu negócio e o que você precisa comunicar." },
-  { title: "Encontre o plano ideal", description: "Alinhamos os serviços e os próximos passos com você." },
-  { title: "Vamos começar", description: "Combinamos os materiais e os prazos para colocar tudo em prática." },
+  { title: "Você conta o que precisa", description: "Pode ser uma ideia ou uma dúvida." },
+  { title: "A gente pensa junto", description: "Encontramos um caminho possível." },
+  { title: "Se fizer sentido, começamos", description: "Combinamos os próximos passos." },
 ];
 const fieldClass = "w-full px-4 py-3 rounded-btn bg-bg border border-border text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary";
 const buttonClass = "font-mono inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-btn font-medium border border-border hover:shadow-glow hover:-translate-y-0.5 transition-all";
@@ -18,7 +19,7 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const message = [
-      "Olá! Quero conversar sobre a presença digital da minha empresa.",
+      "Olá! Quero conversar sobre o meu negócio com a Canguruu.",
       "",
       `Nome: ${formData.name.trim()}`,
       formData.company.trim() && `Empresa: ${formData.company.trim()}`,
@@ -35,16 +36,28 @@ export default function Contact() {
 
   return (
     <section id="contato" aria-labelledby="contact-title" className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <div className="rounded-card border border-border bg-bg overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-70px" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-card border border-border bg-bg overflow-hidden"
+      >
         <div className="h-1.5 bg-primary" aria-hidden="true" />
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="p-6 sm:p-8 lg:p-10 flex flex-col">
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="p-6 sm:p-8 lg:p-10 flex flex-col"
+          >
             <p className="font-mono text-xs uppercase tracking-widest text-text-secondary mb-4">Vamos conversar</p>
             <h2 id="contact-title" className="font-display text-2xl md:text-3xl font-bold leading-tight mb-4">
-              Vamos dar o próximo passo com sua empresa?
+              Quer conversar sobre o seu negócio?
             </h2>
             <p className="text-text-secondary text-sm leading-relaxed mb-8">
-              Uma comunicação mais profissional começa com uma conversa. Conte o que sua empresa precisa e vamos encontrar o melhor caminho.
+              Conte o que você precisa. A gente começa por aí.
             </p>
             <ol className="space-y-6 mb-8">
               {steps.map((step, index) => (
@@ -57,10 +70,16 @@ export default function Contact() {
                 </li>
               ))}
             </ol>
-          </div>
-          <div className="p-6 sm:p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-border">
-            <h3 className="font-display text-xl font-semibold mb-2">Conte um pouco sobre seu negócio</h3>
-            <p id="contact-help" className="text-sm text-text-secondary leading-relaxed mb-6">Preencha abaixo e continue a conversa no WhatsApp.</p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="p-6 sm:p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-border"
+          >
+            <h3 className="font-display text-xl font-semibold mb-2">Me conta um pouco?</h3>
+            <p id="contact-help" className="text-sm text-text-secondary leading-relaxed mb-6">Você revisa a mensagem antes de enviar.</p>
             <form onSubmit={handleSubmit} aria-describedby="contact-help" className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -94,9 +113,9 @@ export default function Contact() {
               <button type="submit" className={`${buttonClass} w-full bg-primary text-secondary`}>Continuar no WhatsApp <span aria-hidden="true">↗</span></button>
               <p className="text-xs text-text-secondary leading-relaxed">Você poderá revisar a mensagem no WhatsApp antes de enviar. * Nome obrigatório.</p>
             </form>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

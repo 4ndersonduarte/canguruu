@@ -78,13 +78,13 @@ export async function GET(req: Request) {
 
   if (!supabaseUrl) {
     return NextResponse.json(
-      { error: "Missing NEXT_PUBLIC_SUPABASE_URL" },
-      { status: 500 }
+      { error: "O conteúdo público está sendo atualizado." },
+      { status: 503 }
     );
   }
 
   if (!supabaseServiceRoleKey) {
-    return NextResponse.json({ error: "Missing SUPABASE_SERVICE_ROLE_KEY" }, { status: 500 });
+    return NextResponse.json({ error: "O conteúdo público está sendo atualizado." }, { status: 503 });
   }
 
   const supabase = createClient(supabaseUrl, supabaseServiceRoleKey, {
@@ -97,7 +97,7 @@ export async function GET(req: Request) {
     .order("name");
 
   if (cErr) {
-    return NextResponse.json({ error: cErr.message }, { status: 400 });
+    return NextResponse.json({ error: "O conteúdo público está sendo atualizado." }, { status: 503 });
   }
 
   const { data: stories, error: sErr } = await supabase
@@ -108,7 +108,7 @@ export async function GET(req: Request) {
     .order("created_at");
 
   if (sErr) {
-    return NextResponse.json({ error: sErr.message }, { status: 400 });
+    return NextResponse.json({ error: "O conteúdo público está sendo atualizado." }, { status: 503 });
   }
 
   const storiesByClient = new Map<string, StoryRow[]>();

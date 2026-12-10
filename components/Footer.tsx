@@ -25,49 +25,50 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto flex flex-col gap-6 sm:gap-4">
-        {/* Social Media Section */}
-        <div className="flex flex-col items-center gap-6 sm:gap-4">
-          <div className="flex gap-6">
+    <footer className="border-t border-border py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+          <div>
+            <p className="font-display text-2xl font-bold tracking-[-0.04em]">Canguruu</p>
+            <p className="text-text-secondary text-sm mt-2 max-w-[32ch]">
+              Design, conteúdo e tecnologia para deixar sua empresa mais clara.
+            </p>
+          </div>
+
+          <div className="flex flex-col md:items-end gap-4">
             {socialLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-1 text-text-secondary hover:text-secondary transition-colors p-2 hover:scale-110 transition-transform"
+                className="inline-flex items-center gap-2 text-text-secondary hover:text-secondary transition-colors"
                 aria-label={link.label}
               >
-                {link.icon}
-                <span className="text-xs font-mono">{link.username}</span>
+                <span className="w-5 h-5">{link.icon}</span>
+                <span className="font-mono text-xs">{link.username} ↗</span>
               </a>
             ))}
+            <div className="flex items-center gap-3 opacity-60">
+              {toolLogos.map((t) => (
+                <img
+                  key={t.alt}
+                  src={t.src}
+                  alt={t.alt}
+                  className={`${t.className} object-contain grayscale max-h-7 max-w-7`}
+                  loading="lazy"
+                />
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Tools and Text Section */}
-        <div className="flex flex-col items-center gap-4">
-          <div className="flex items-center gap-3 sm:gap-4">
-            {toolLogos.map((t) => (
-              <img
-                key={t.alt}
-                src={t.src}
-                alt={t.alt}
-                className={`${t.className} object-contain grayscale`}
-                loading="lazy"
-              />
-            ))}
-          </div>
-          <span className="font-mono text-text-secondary text-xs text-center">
-            Made with [Flutter/React] & Coffee.
+        <div className="border-t border-border/60 mt-8 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span className="font-mono text-text-secondary text-[10px] uppercase tracking-[0.16em]">
+            Made with cuidado & café.
           </span>
+          <p className="text-text-secondary text-xs">© {currentYear} Canguruu</p>
         </div>
-
-        {/* Copyright */}
-        <p className="text-text-secondary text-sm text-center">
-          © {currentYear} Canguruu
-        </p>
       </div>
     </footer>
   );

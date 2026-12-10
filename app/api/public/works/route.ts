@@ -91,15 +91,15 @@ export async function GET(req: Request) {
 
   if (!supabaseUrl) {
     return NextResponse.json(
-      { error: "Missing NEXT_PUBLIC_SUPABASE_URL" },
-      { status: 500 }
+      { error: "O conteúdo público está sendo atualizado." },
+      { status: 503 }
     );
   }
 
   if (!supabaseServiceRoleKey) {
     return NextResponse.json(
-      { error: "Missing SUPABASE_SERVICE_ROLE_KEY" },
-      { status: 500 }
+      { error: "O conteúdo público está sendo atualizado." },
+      { status: 503 }
     );
   }
 
@@ -116,7 +116,7 @@ export async function GET(req: Request) {
     .order("created_at", { ascending: false });
 
   if (wErr) {
-    return NextResponse.json({ error: wErr.message }, { status: 400 });
+    return NextResponse.json({ error: "O conteúdo público está sendo atualizado." }, { status: 503 });
   }
 
   const { data: assets, error: aErr } = await supabase
@@ -127,7 +127,7 @@ export async function GET(req: Request) {
     .order("created_at");
 
   if (aErr) {
-    return NextResponse.json({ error: aErr.message }, { status: 400 });
+    return NextResponse.json({ error: "O conteúdo público está sendo atualizado." }, { status: 503 });
   }
 
   const assetsByWork = new Map<string, AssetRow[]>();

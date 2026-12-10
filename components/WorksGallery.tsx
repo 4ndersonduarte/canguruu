@@ -37,6 +37,53 @@ type ApiWork = {
   assets: ApiWorkAsset[];
 };
 
+const fallbackWorks: Work[] = [
+  {
+    id: "fallback-canguruu",
+    title: "Canguruu",
+    src: "/trabalhos/canguruu.webp",
+    description: "Identidade e presença digital.",
+    client: "Canguruu",
+  },
+  {
+    id: "fallback-forno",
+    title: "Forno de Ouro",
+    src: "/trabalhos/forno.webp",
+    description: "Comunicação para o dia a dia.",
+    client: "Forno de Ouro",
+  },
+  {
+    id: "fallback-dilab",
+    title: "Dilab",
+    src: "/trabalhos/dilab.webp",
+    description: "Marca, conteúdo e movimento.",
+    client: "Dilab",
+  },
+  {
+    id: "fallback-cardapio",
+    title: "Cardápio",
+    src: "/trabalhos/cardapio.webp",
+    description: "Informação que facilita a escolha.",
+    client: "Projeto Canguruu",
+  },
+];
+
+const fallbackIdentityWorks: Work[] = [
+  "vila1.webp",
+  "vila2.webp",
+  "vila3.webp",
+  "vila4.webp",
+  "vila5.webp",
+].map((file, index) => ({
+  id: `fallback-vila-${index + 1}`,
+  title: "Identidade visual",
+  src: `/trabalhos/identidade%20visual/${file}`,
+  description: "",
+  client: "Vila Degust",
+  badgeSrc: "/clientes/logotipos/viladegust.webp",
+  badgeAlt: "Vila Degust",
+}));
+
 export default function WorksGallery() {
   const [selectedTab, setSelectedTab] = useState<"Trabalhos" | "Identidade visual">("Trabalhos");
   const [selectedClient, setSelectedClient] = useState<string>("Todos");
@@ -47,6 +94,7 @@ export default function WorksGallery() {
 
   const [apiWorks, setApiWorks] = useState<ApiWork[]>([]);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
@@ -78,6 +126,8 @@ export default function WorksGallery() {
       } catch {
         if (!mounted) return;
         setApiError("Falha ao carregar trabalhos.");
+      } finally {
+        if (mounted) setIsLoading(false);
       }
     };
 
@@ -192,6 +242,33 @@ export default function WorksGallery() {
     return works.filter((w) => w.client === selectedClient);
   }, [selectedClient, works]);
 
+  const usingFallback = !isLoading && (Boolean(apiError) || apiWorks.length === 0);
+  const displayWorks = usingFallback ? fallbackWorks : works;
+  const displayIdentityWorks = usingFallback ? fallbackIdentityWorks : identityWorks;
+
+  const displayClients = useMemo(() => {
+    const unique = Array.from(new Set(displayWorks.map((w) => w.client)));
+    return ["Todos", ...unique];
+  }, [displayWorks]);
+
+  const displayFilteredWorks = useMemo(() => {
+    if (selectedClient === "Todos") return displayWorks;
+    return displayWorks.filter((w) => w.client === selectedClient);
+  }, [displayWorks, selectedClient]);
+
+  const displayIdentityGroups = useMemo(() => {
+    const map = new Map<string, Work[]>();
+    for (const w of displayIdentityWorks) {
+      const current = map.get(w.client) || [];
+      current.push(w);
+      map.set(w.client, current);
+    }
+    return Array.from(map.entries());
+  }, [displayIdentityWorks]);
+
+  const featuredWork = displayFilteredWorks[0] ?? null;
+  const remainingWorks = displayFilteredWorks.slice(1);
+
   const openWork = (w: Work) => {
     setSelectedWork(w);
     setOpen(true);
@@ -215,6 +292,9 @@ export default function WorksGallery() {
       >
         <span className="scribble-underline">Trabalhos</span>
       </motion.h2>
+      <p className="max-w-2xl text-text-secondary text-sm sm:text-base leading-relaxed mb-6">
+        Alguns projetos que já colocamos no mundo.
+      </p>
 
       <div className="flex flex-wrap gap-2 mb-4">
         {(["Trabalhos", "Identidade visual"] as const).map((t) => {
@@ -236,13 +316,23 @@ export default function WorksGallery() {
         })}
       </div>
 
-      {apiError ? (
-        <div className="text-sm text-red-500 mb-6">{apiError}</div>
+      {isLoading ? (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" aria-label="Carregando trabalhos">
+          {["a", "b", "c", "d"].map((key) => (
+            <div key={key} className="aspect-[4/5] rounded-[1.5rem] border border-border/50 bg-bg/60 animate-pulse" />
+          ))}
+        </div>
+      ) : null}
+
+      {!isLoading && apiError ? (
+        <div className="rounded-2xl border border-border/60 bg-bg/60 px-4 py-3 mb-6 text-sm text-text-secondary">
+          A galeria está sendo atualizada. Enquanto isso, deixamos alguns projetos por aqui para você conhecer o nosso jeito de trabalhar.
+        </div>
       ) : null}
 
       {selectedTab === "Trabalhos" && (
         <div className="flex flex-wrap gap-2 mb-6">
-          {clients.map((c) => {
+          {displayClients.map((c) => {
             const active = c === selectedClient;
             return (
               <button
@@ -262,9 +352,9 @@ export default function WorksGallery() {
         </div>
       )}
 
-      {selectedTab === "Identidade visual" ? (
+      {!isLoading && selectedTab === "Identidade visual" ? (
         <div className="space-y-8">
-          {identityGroups.map(([clientName, clientWorks]) => (
+          {displayIdentityGroups.map(([clientName, clientWorks]) => (
             <div key={clientName}>
               <div className="flex items-center gap-3 mb-4">
                 {clientBadgesDynamic[clientName]?.src && (
@@ -321,9 +411,50 @@ export default function WorksGallery() {
             </div>
           ))}
         </div>
-      ) : (
-        <div className="columns-2 sm:columns-2 lg:columns-3 gap-3 sm:gap-4 [column-fill:_balance]">
-          {filteredWorks.map((w) => (
+      ) : !isLoading ? (
+        <div>
+          {featuredWork ? (
+            <motion.article
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-[2rem] overflow-hidden border border-secondary bg-secondary text-bg mb-6"
+            >
+              <button
+                type="button"
+                onClick={() => openWork(featuredWork)}
+                className="grid md:grid-cols-[1.15fr_.85fr] w-full text-left"
+                aria-label={`Abrir projeto em destaque: ${featuredWork.title}`}
+              >
+                <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[330px] bg-secondary overflow-hidden">
+                  {!loadedImages[featuredWork.id] ? <div className="absolute inset-0 bg-bg/20 animate-pulse" /> : null}
+                  <img
+                    src={featuredWork.src}
+                    alt={featuredWork.title}
+                    className={
+                      "h-full w-full object-cover transition duration-700 hover:scale-105 " +
+                      (loadedImages[featuredWork.id] ? "opacity-100" : "opacity-0")
+                    }
+                    loading="eager"
+                    decoding="async"
+                    onLoad={() => markLoaded(featuredWork.id)}
+                  />
+                </div>
+                <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">Projeto em destaque</span>
+                    <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] mt-4">{featuredWork.title}</h3>
+                    <p className="text-bg/70 text-sm leading-relaxed mt-3 max-w-[30ch]">{featuredWork.description || "Um projeto pensado para comunicar melhor."}</p>
+                  </div>
+                  <span className="font-mono text-xs text-bg/60 mt-10">Ver projeto ↗</span>
+                </div>
+              </button>
+            </motion.article>
+          ) : null}
+
+          <div className="columns-2 sm:columns-2 lg:columns-3 gap-3 sm:gap-4 [column-fill:_balance]">
+          {remainingWorks.map((w) => (
             <motion.article
               key={w.id}
               initial={{ opacity: 0, y: 14 }}
@@ -367,8 +498,14 @@ export default function WorksGallery() {
               </div>
             </motion.article>
           ))}
+          </div>
+          {!featuredWork ? (
+            <div className="rounded-2xl border border-border/60 bg-bg/60 px-4 py-5 text-sm text-text-secondary">
+              Ainda estamos organizando os próximos trabalhos para mostrar aqui.
+            </div>
+          ) : null}
         </div>
-      )}
+      ) : null}
 
       <ImageModal
         isOpen={open}

@@ -31,9 +31,31 @@ type ApiClient = {
   stories: ApiStory[];
 };
 
+const fallbackClients: Client[] = [
+  {
+    id: "fallback-vila-degust",
+    name: "Vila Degust",
+    logoSrc: "/clientes/logotipos/viladegust.webp",
+    stories: ["/clientes/stories/viladegust/viladegust.webp"],
+  },
+  {
+    id: "fallback-bmpes",
+    name: "BMPES",
+    logoSrc: "/clientes/bmpes.webp",
+    stories: ["/clientes/stories/bmpes/bmstory.webp"],
+  },
+  {
+    id: "fallback-hiper",
+    name: "Hiper Canarana",
+    logoSrc: "/clientes/hiper.webp",
+    stories: ["/clientes/stories/hiper/hiper.webp"],
+  },
+];
+
 export default function ClientsStories() {
   const [clients, setClients] = useState<Client[]>([]);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
@@ -53,10 +75,8 @@ export default function ClientsStories() {
         if (!mounted) return;
 
         if (!res.ok) {
-          setApiError(
-            json?.error ?? `Falha ao carregar clientes (HTTP ${res.status}).`
-          );
-          setClients([]);
+          setApiError(json?.error ?? "Falha ao carregar clientes.");
+          setClients(fallbackClients);
           return;
         }
 
@@ -75,12 +95,14 @@ export default function ClientsStories() {
           };
         });
 
-        setClients(mapped);
+        setClients(mapped.length > 0 ? mapped : fallbackClients);
         setApiError(null);
       } catch {
         if (!mounted) return;
         setApiError("Falha ao carregar clientes.");
-        setClients([]);
+        setClients(fallbackClients);
+      } finally {
+        if (mounted) setIsLoading(false);
       }
     };
 
@@ -220,9 +242,8 @@ export default function ClientsStories() {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="font-display text-2xl md:text-3xl font-bold mb-6"
       >
-        <span className="scribble-underline">Clientes</span>
+        <span className="scribble-underline">Gente que já trabalhou com a gente</span>
       </motion.h2>
-
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -230,11 +251,17 @@ export default function ClientsStories() {
         transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
         className="-mx-2 px-2 sm:mx-0 sm:px-0"
       >
-        {apiError ? (
-          <div className="text-sm text-red-500 mb-4">{apiError}</div>
+        {!isLoading && apiError ? (
+          <div className="rounded-2xl border border-border/60 bg-bg/60 px-4 py-3 mb-4 text-sm text-text-secondary">
+            Estamos atualizando os conteúdos dos clientes. Enquanto isso, você pode conhecer alguns projetos selecionados.
+          </div>
         ) : null}
         <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
-          {clients.map((c) => (
+          {isLoading
+            ? ["a", "b", "c"].map((key) => (
+                <div key={key} className="shrink-0 w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-bg/60 border border-border/50 animate-pulse" />
+              ))
+            : clients.map((c) => (
             <button
               key={c.id}
               onClick={() => openClient(c)}

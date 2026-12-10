@@ -1,10 +1,13 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { whatsappLink } from "@/lib/contact";
 
 const plans = [
   {
     name: "Essencial",
     price: "400",
-    description: "Para empresas que querem manter uma comunicação profissional durante todo o mês.",
+    description: "Para manter a comunicação andando durante o mês.",
     features: ["Campanhas promocionais", "Artes para redes sociais", "Datas comemorativas", "Padronização visual", "Suporte pelo WhatsApp"],
     cta: "Quero começar",
     message: "Olá! Quero começar com o plano Essencial de R$ 400/mês.",
@@ -13,7 +16,7 @@ const plans = [
   {
     name: "Canguruu+",
     price: "800",
-    description: "Para empresas que querem uma presença digital completa e aplicações para facilitar a gestão do negócio.",
+    description: "Para juntar comunicação, site e tecnologia.",
     features: ["Tudo do Essencial", "Site profissional", "Criação de aplicações e sistemas de gestão", "Hospedagem", "Integração com WhatsApp", "Atualizações do site", "Suporte"],
     cta: "Quero minha empresa no digital",
     message: "Olá! Quero minha empresa no digital com o plano Canguruu+ de R$ 800/mês.",
@@ -42,13 +45,29 @@ export default function Plans() {
   return (
     <section aria-labelledby="plans-title" className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div className="max-w-2xl mb-8">
-        <p className="font-mono text-xs uppercase tracking-widest text-text-secondary mb-3">Um parceiro para todo o mês</p>
-        <h2 id="plans-title" className="font-display text-2xl md:text-3xl font-bold leading-tight mb-4">Escolha o próximo passo da sua empresa.</h2>
-        <p className="text-text-secondary leading-relaxed">Comunicação profissional nas redes ou uma presença digital completa, com site e aplicações para a gestão do seu negócio. Escolha o plano e vamos conversar.</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-text-secondary mb-3">Planos</p>
+        <h2 id="plans-title" className="font-display text-2xl md:text-3xl font-bold leading-tight mb-4">Um ponto de partida para sua empresa.</h2>
+        <p className="text-text-secondary leading-relaxed">Se nenhum deles encaixar, a gente conversa.</p>
       </div>
-      <div id="planos" role="group" aria-label="Planos Essencial e Canguruu+" className="grid md:grid-cols-2 gap-6 items-stretch scroll-mt-24 sm:scroll-mt-28">
+      <motion.div
+        id="planos"
+        role="group"
+        aria-label="Planos Essencial e Canguruu+"
+        variants={{ show: { transition: { staggerChildren: 0.12 } } }}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-60px" }}
+        className="grid md:grid-cols-2 gap-6 items-stretch scroll-mt-24 sm:scroll-mt-28"
+      >
         {plans.map((plan) => (
-          <article key={plan.name} className={`relative rounded-card border p-6 sm:p-8 flex flex-col ${plan.featured ? "border-primary border-2 bg-bg shadow-glow" : "border-border bg-bg"}`}>
+          <motion.article
+            key={plan.name}
+            variants={{
+              hidden: { opacity: 0, y: 24 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            className={`relative rounded-card border p-6 sm:p-8 flex flex-col ${plan.featured ? "border-primary border-2 bg-bg shadow-glow" : "border-border bg-bg"}`}
+          >
             <p className={`font-mono text-xs uppercase tracking-wider mb-5 ${plan.featured ? "bg-primary text-secondary rounded-full px-3 py-1 w-fit" : "text-text-secondary py-1"}`}>
               {plan.featured ? "Comunicação + site + gestão" : "Sua marca presente"}
             </p>
@@ -59,16 +78,26 @@ export default function Plans() {
               {plan.features.map((feature) => <li key={feature} className="flex gap-3"><span aria-hidden="true" className="font-mono font-medium">✓</span><span>{feature}</span></li>)}
             </ul>
             <a href={whatsappLink(plan.message)} target="_blank" rel="noopener noreferrer" className={`mt-auto font-mono inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-btn text-center font-medium border border-border hover:shadow-glow hover:-translate-y-0.5 transition-all w-full sm:w-fit ${plan.featured ? "bg-primary text-secondary" : "bg-secondary text-bg"}`}>{plan.cta}</a>
-          </article>
+          </motion.article>
         ))}
-      </div>
-      <div className="my-8 rounded-card bg-primary text-secondary p-6 sm:p-8">
-        <p className="font-display text-xl sm:text-2xl font-semibold mb-2">Por mais R$ 400/mês, sua empresa também ganha um site.</p>
-        <p className="text-sm sm:text-base">Do Essencial ao Canguruu+: site profissional, criação de aplicações e sistemas de gestão, hospedagem, integração com WhatsApp e atualizações, além de toda a comunicação do mês.</p>
-      </div>
-      <div className="rounded-card border border-border overflow-hidden">
-        <table className="w-full table-fixed text-sm">
-          <caption className="text-left font-display text-xl font-semibold p-5 sm:p-6">Compare o que está incluso</caption>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="my-8 rounded-card bg-primary text-secondary p-6 sm:p-8"
+      >
+        <p className="font-display text-xl sm:text-2xl font-semibold mb-2">Quer comunicação e site juntos?</p>
+        <p className="text-sm sm:text-base">O Canguruu+ reúne os dois.</p>
+      </motion.div>
+      <details className="rounded-card border border-border overflow-hidden">
+        <summary className="cursor-pointer list-none p-5 sm:p-6 font-display text-xl font-semibold hover:bg-secondary/5 transition-colors">
+          Ver comparação completa
+        </summary>
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[520px] table-fixed text-sm">
+          <caption className="sr-only">Compare o que está incluso</caption>
           <thead>
             <tr className="border-y border-border">
               <th scope="col" className="w-[44%] p-3 sm:p-5 text-left font-mono font-medium">O que sua empresa recebe</th>
@@ -86,7 +115,8 @@ export default function Plans() {
             ))}
           </tbody>
         </table>
-      </div>
+        </div>
+      </details>
     </section>
   );
 }

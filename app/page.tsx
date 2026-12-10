@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import HowItWorks from "@/components/HowItWorks";
 import Services from "@/components/Services";
 import ClientsStories from "@/components/ClientsStories";
 import LogosSection from "@/components/LogosSection";
@@ -14,10 +15,11 @@ export default function Home() {
     <main className="min-h-screen">
       <Header />
       <Hero />
+      <WorksGallery />
       <Services />
+      <HowItWorks />
       <ClientsStories />
       <LogosSection />
-      <WorksGallery />
       <WebsiteSection />
       <Plans />
       <Contact />

@@ -23,6 +23,21 @@ const localLogos: Logo[] = [
     name: "Coração",
     src: "/clientes/logotipos/cora%C3%A7%C3%A3o.png",
   },
+  {
+    id: "local-forno",
+    name: "Forno de Ouro",
+    src: "/clientes/logotipos/fornodeouro.webp",
+  },
+  {
+    id: "local-vila",
+    name: "Vila Degust",
+    src: "/clientes/logotipos/viladegust.webp",
+  },
+  {
+    id: "local-canguruu",
+    name: "Canguruu",
+    src: "/clientes/logotipos/canguruulogo.webp",
+  },
 ];
 
 export default function LogosSection() {
@@ -111,11 +126,13 @@ export default function LogosSection() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-2xl md:text-3xl font-bold mb-6"
         >
-          <span className="scribble-underline">Logotipos</span>
+          <span className="scribble-underline">Clientes</span>
         </motion.h2>
 
         {apiError ? (
-          <div className="text-sm text-red-500 mb-6">{apiError}</div>
+          <div className="text-sm text-text-secondary mb-6">
+            Alguns logos ainda estão sendo atualizados. Os principais já estão por aqui.
+          </div>
         ) : null}
 
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3">
