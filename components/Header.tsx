@@ -68,11 +68,20 @@ export default function Header() {
             aria-expanded={mobileOpen}
           >
             <span className="sr-only">{mobileOpen ? "Fechar menu" : "Abrir menu"}</span>
-            <span className="flex flex-col gap-1.5">
-              <span className={`block h-px w-4 bg-current transition-transform ${mobileOpen ? "translate-y-[4px] rotate-45" : ""}`} />
-              <span className={`block h-px w-4 bg-current transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
-              <span className={`block h-px w-4 bg-current transition-transform ${mobileOpen ? "-translate-y-[4px] -rotate-45" : ""}`} />
-            </span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              {mobileOpen ? (
+                <>
+                  <path d="M6 6l12 12" />
+                  <path d="M18 6L6 18" />
+                </>
+              ) : (
+                <>
+                  <path d="M4 7h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 17h16" />
+                </>
+              )}
+            </svg>
           </button>
           
           <a
