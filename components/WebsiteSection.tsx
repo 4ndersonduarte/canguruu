@@ -23,7 +23,6 @@ export default function WebsiteSection() {
           <p className="text-text-secondary leading-relaxed mb-6">Serviços, endereço, horários e contato em um só lugar.</p>
           <a href="#contato" className="font-mono inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-btn bg-primary text-secondary font-medium border border-border hover:shadow-glow hover:-translate-y-0.5 transition-all w-full sm:w-fit">Conversar sobre um site</a>
         </motion.div>
-        {/* Substituir por uma imagem real de notebook + celular, 1600 × 1200 px (4:3). */}
         <motion.figure
           initial={{ opacity: 0, x: 16, scale: 0.98 }}
           whileInView={{ opacity: 1, x: 0, scale: 1 }}
@@ -31,7 +30,15 @@ export default function WebsiteSection() {
           transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="min-w-0"
         >
-          <img src="/site-preview.svg" alt="Ilustração de um notebook e um celular com espaço para apresentar o site da sua empresa." width={1600} height={1200} loading="lazy" className="w-full aspect-[4/3] object-contain rounded-card" />
+          <img
+            src="/site-mockup-canguruu.png"
+            alt="Mockup realista do site Canguruu em um notebook e um celular."
+            width={1600}
+            height={1200}
+            loading="lazy"
+            decoding="async"
+            className="w-full aspect-[4/3] object-cover rounded-[1.5rem]"
+          />
         </motion.figure>
       </motion.div>
     </section>
